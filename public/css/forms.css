@@ -1,0 +1,172 @@
+/* Webify Forms — front */
+.hub-form {
+  --hub-form-accent: #6366f1;
+  --hub-form-border: #e2e8f0;
+  --hub-form-text: #0f172a;
+  --hub-form-muted: #64748b;
+  --hub-form-radius: 10px;
+  max-width: 640px;
+  margin: 0 0 1.5rem;
+  font-family: inherit;
+  color: var(--hub-form-text);
+}
+
+.hub-form__title {
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.hub-form__grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  margin: 0;
+  width: 100%;
+}
+
+.hub-form__field {
+  box-sizing: border-box;
+  padding: 0 8px;
+  margin: 0 0 1rem;
+  min-width: 0;
+}
+
+.hub-form__field--w100 {
+  flex: 0 0 100%;
+  width: 100%;
+  max-width: 100%;
+}
+.hub-form__field--w50 {
+  flex: 0 0 50%;
+  width: 50%;
+  max-width: 50%;
+}
+.hub-form__field--w33 {
+  flex: 0 0 33.333333%;
+  width: 33.333333%;
+  max-width: 33.333333%;
+}
+
+@media (max-width: 640px) {
+  .hub-form__field--w50,
+  .hub-form__field--w33 {
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+.hub-form__label {
+  display: block;
+  margin: 0 0 0.35rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.hub-form__req {
+  color: #dc2626;
+  margin-left: 2px;
+}
+
+.hub-form__input,
+.hub-form__textarea,
+.hub-form__select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--hub-form-border);
+  border-radius: var(--hub-form-radius);
+  font: inherit;
+  font-size: 0.95rem;
+  background: #fff;
+  color: inherit;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.hub-form__input:focus,
+.hub-form__textarea:focus,
+.hub-form__select:focus {
+  outline: none;
+  border-color: var(--hub-form-accent);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18);
+}
+
+.hub-form__textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.hub-form__hint {
+  margin: 0.3rem 0 0;
+  font-size: 0.78rem;
+  color: var(--hub-form-muted);
+}
+
+.hub-form__choices {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.hub-form__choice {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.hub-form__actions {
+  margin-top: 1.1rem;
+}
+
+.hub-form__submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 42px;
+  padding: 0.55rem 1.25rem;
+  border: 0;
+  border-radius: var(--hub-form-radius);
+  background: var(--hub-form-accent);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.15s;
+}
+
+.hub-form__submit:hover {
+  opacity: 0.92;
+}
+
+.hub-form__submit:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.hub-form__msg {
+  margin: 0 0 1rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--hub-form-radius);
+  font-size: 0.9rem;
+}
+
+.hub-form__msg--ok {
+  background: #ecfdf5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+}
+
+.hub-form__msg--err {
+  background: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+
+.hub-form.is-success .hub-form__body {
+  display: none;
+}

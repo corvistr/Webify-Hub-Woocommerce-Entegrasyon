@@ -1,0 +1,13 @@
+.env
+.env.*
+*.log
+*.sql
+*.zip
+*.bak
+_yedek/
+node_modules/
+.vscode/
+.idea/
+.claude/
+.DS_Store
+Thumbs.db

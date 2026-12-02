@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="ZiraatPay">
+  <rect width="512" height="512" rx="64" fill="#E30613"/>
+  <g fill="#fff">
+    <path d="M256 78c8 42 28 78 56 108-36 8-68 28-92 56 8-44 20-84 36-164z"/>
+    <path d="M256 78c-8 42-28 78-56 108 36 8 68 28 92 56-8-44-20-84-36-164z"/>
+    <path d="M198 198c32 18 58 46 74 80-40-6-78-24-118-54 16-12 30-20 44-26z"/>
+    <path d="M314 198c-32 18-58 46-74 80 40-6 78-24 118-54-16-12-30-20-44-26z"/>
+    <rect x="248" y="250" width="16" height="86" rx="4"/>
+  </g>
+  <text x="256" y="400" text-anchor="middle" fill="#fff" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="54">ZiraatPay</text>
+</svg>

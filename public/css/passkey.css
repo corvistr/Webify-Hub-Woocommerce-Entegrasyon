@@ -1,0 +1,204 @@
+/* Webify Passkey */
+.hub-passkey {
+  margin-top: 16px;
+  text-align: center;
+}
+
+.hub-passkey__divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 8px 0 14px;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.hub-passkey__divider::before,
+.hub-passkey__divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #e2e8f0;
+}
+
+.hub-passkey__passless {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  max-width: 280px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.hub-passkey__label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.hub-passkey__input {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 11px 12px;
+  font-size: 14px;
+  background: #fff;
+  color: #0f172a;
+  outline: none;
+}
+
+.hub-passkey__input:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+.hub-passkey__passless .hub-passkey__btn {
+  width: 100%;
+  min-width: 0;
+  margin-top: 4px;
+}
+
+.hub-passkey__passless .hub-passkey__hint,
+.hub-passkey__passless .hub-passkey__error {
+  text-align: center;
+}
+
+.hub-passkey__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 200px;
+  border: 1px solid #c7d2fe;
+  border-radius: 999px;
+  padding: 11px 22px;
+  background: #fff;
+  color: #4338ca;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.12);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.hub-passkey__btn:hover {
+  transform: translateY(-1px);
+  background: #eef2ff;
+  box-shadow: 0 8px 18px rgba(79, 70, 229, 0.18);
+}
+
+.hub-passkey__btn--primary {
+  border: 0;
+  background: linear-gradient(180deg, #6366f1 0%, #4f46e5 100%);
+  color: #fff;
+  box-shadow: 0 6px 14px rgba(79, 70, 229, 0.28);
+}
+
+.hub-passkey__btn--primary:hover {
+  background: linear-gradient(180deg, #818cf8 0%, #4f46e5 100%);
+  color: #fff;
+}
+
+.hub-passkey__btn:disabled {
+  opacity: 0.7;
+  cursor: wait;
+  transform: none;
+}
+
+.hub-passkey__hint {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.hub-passkey__hint a {
+  color: #334155;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.hub-passkey__panel {
+  margin-top: 8px;
+  padding: 18px 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  background: #f8fafc;
+}
+
+.hub-passkey__panel[hidden] {
+  display: none !important;
+}
+
+.hub-passkey__title {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.hub-passkey__desc {
+  margin: 0 0 14px;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.hub-passkey__error {
+  margin: 10px 0 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #fef2f2;
+  color: #b91c1c;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.hub-passkey__error[hidden] {
+  display: none !important;
+}
+
+body.hub-passkey-step #loginform > p,
+body.hub-passkey-step #loginform .user-pass-wrap,
+body.hub-passkey-step #loginform .forgetmenot,
+body.hub-passkey-step #loginform .submit,
+body.hub-passkey-step .hub-passkey__divider,
+body.hub-passkey-step #hub-passkey-login {
+  display: none !important;
+}
+
+.hub-passkey-list {
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.hub-passkey-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.hub-passkey-list__empty {
+  color: #64748b;
+  border: 0 !important;
+}
+
+.hub-passkey-msg {
+  margin-top: 8px;
+  font-weight: 600;
+}
+
+.hub-passkey-msg.is-ok {
+  color: #15803d;
+}
+
+.hub-passkey-msg.is-err {
+  color: #b91c1c;
+}
+
+.hub-passkey-msg[hidden] {
+  display: none !important;
+}

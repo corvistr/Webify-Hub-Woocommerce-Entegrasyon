@@ -1,0 +1,605 @@
+/* Webify OTP — modern centered card + rotating frame */
+:root {
+  --hub-otp-primary: #2563eb;
+  --hub-otp-primary-deep: #1d4ed8;
+  --hub-otp-primary-soft: rgba(37, 99, 235, 0.12);
+  --hub-otp-text: #0f172a;
+  --hub-otp-muted: #64748b;
+  --hub-otp-bg: #ffffff;
+}
+
+@property --hub-otp-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+/* Hide default WP chrome during OTP */
+body.hub-otp-step #login > h1,
+body.hub-otp-step #login .message,
+body.hub-otp-step #login #login_error,
+body.hub-otp-step #loginform > p:not(.hub-otp-keep),
+body.hub-otp-step #loginform .user-pass-wrap,
+body.hub-otp-step #loginform .forgetmenot,
+body.hub-otp-step #loginform .submit,
+body.hub-otp-step #nav,
+body.hub-otp-step #backtoblog,
+body.hub-otp-step .language-switcher,
+body.hub-otp-step.login #login h1 a {
+  display: none !important;
+}
+
+html.hub-otp-html,
+body.hub-otp-step.login,
+body.hub-otp-step {
+  min-height: 100%;
+  min-height: 100dvh;
+}
+
+body.hub-otp-step.login,
+body.hub-otp-step {
+  margin: 0 !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px !important;
+  background: #f4f7fb !important;
+}
+
+body.hub-otp-step #login {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  position: static !important;
+}
+
+body.hub-otp-step #loginform {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+}
+
+.woocommerce-form-login.hub-otp-step-form {
+  max-width: 420px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.woocommerce-form-login.hub-otp-step-form .woocommerce-form-row,
+.woocommerce-form-login.hub-otp-step-form .woocommerce-form-login__rememberme,
+.woocommerce-form-login.hub-otp-step-form .woocommerce-form-login__submit,
+.woocommerce-form-login.hub-otp-step-form .lost_password {
+  display: none !important;
+}
+
+.hub-otp {
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+  font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  color: var(--hub-otp-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+.hub-otp[hidden] {
+  display: none !important;
+}
+
+.hub-otp__panel {
+  position: relative;
+  text-align: center;
+  background: #fff;
+  border: 1px solid #e8eef5;
+  border-radius: 24px;
+  padding: 40px 32px 32px;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.045);
+  animation: hubOtpIn 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hub-otp__panel[hidden] {
+  display: none !important;
+}
+
+.hub-otp__notch {
+  width: 32px;
+  height: 3px;
+  margin: 0 auto 24px;
+  border-radius: 999px;
+  background: #e2e8f0;
+}
+
+.hub-otp__badge {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 16px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, #60a5fa 0%, var(--hub-otp-primary) 55%, var(--hub-otp-primary-deep) 100%);
+  box-shadow: none;
+}
+
+.hub-otp__ok {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #22c55e;
+  box-shadow: 0 8px 20px rgba(34, 197, 94, 0.22);
+  animation: hubOtpPop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hub-otp__ok svg {
+  width: 34px;
+  height: 34px;
+  display: block;
+}
+
+.hub-otp__brand {
+  margin: 0 0 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--hub-otp-primary);
+}
+
+.hub-otp__title {
+  margin: 0 0 10px;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #0b1220;
+  letter-spacing: -0.035em;
+}
+
+.hub-otp__desc {
+  margin: 0 0 28px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--hub-otp-muted);
+}
+
+/* Rounded cells + rotating border frame */
+.hub-otp__stage {
+  position: relative;
+  width: 100%;
+  min-height: 64px;
+  margin: 0 0 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hub-otp__orbit {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  transition: opacity 0.25s ease, transform 0.3s ease;
+}
+
+.hub-otp__cell {
+  position: relative;
+  flex: 0 0 auto;
+  width: 48px;
+  height: 56px;
+  border-radius: 14px;
+  overflow: hidden;
+  padding: 0;
+  box-sizing: border-box;
+  background: #fff;
+  border: 1.5px solid #e2e8f0;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.hub-otp__cell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  padding: 2px;
+  box-sizing: border-box;
+  background: conic-gradient(
+    from var(--hub-otp-angle, 0deg),
+    #1d4ed8 0deg,
+    #3b82f6 55deg,
+    #93c5fd 95deg,
+    rgba(226, 232, 240, 0.35) 130deg,
+    rgba(226, 232, 240, 0.35) 250deg,
+    #60a5fa 300deg,
+    #1d4ed8 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+body.hub-otp-step .hub-otp__digit,
+.login .hub-otp__digit,
+.hub-otp__digit {
+  position: relative;
+  z-index: 2;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--hub-otp-text) !important;
+  font-size: 22px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  text-align: center !important;
+  caret-color: var(--hub-otp-primary);
+  outline: none !important;
+  display: block !important;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.hub-otp__cell:hover {
+  border-color: #cbd5e1;
+}
+
+.hub-otp__cell:focus-within {
+  border-color: var(--hub-otp-primary);
+  box-shadow: 0 0 0 3px var(--hub-otp-primary-soft);
+  transform: translateY(-1px);
+}
+
+.hub-otp__cell.is-filled {
+  border-color: #93c5fd;
+}
+
+.hub-otp__digit:disabled {
+  cursor: wait;
+}
+
+/* Verifying: numbers stay, gradient frame spins on cell edge */
+.hub-otp__stage.is-spin .hub-otp__cell {
+  border-color: transparent;
+  box-shadow: none;
+  transform: none;
+}
+
+.hub-otp__stage.is-spin .hub-otp__cell::before {
+  opacity: 1;
+  animation: hubOtpFrame 0.95s linear infinite;
+}
+
+.hub-otp__stage.is-spin .hub-otp__result {
+  opacity: 0;
+}
+
+.hub-otp__result {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 72px;
+  height: 72px;
+  margin: -36px 0 0 -36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.4);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hub-otp__ico {
+  width: 34px;
+  height: 34px;
+  display: none;
+}
+
+/* Success → green check */
+.hub-otp__stage.is-ok .hub-otp__orbit {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.94);
+}
+
+.hub-otp__stage.is-ok .hub-otp__result {
+  opacity: 1;
+  transform: scale(1);
+  background: #22c55e;
+  box-shadow: 0 8px 20px rgba(34, 197, 94, 0.22);
+}
+
+.hub-otp__stage.is-ok .hub-otp__ico--ok {
+  display: block;
+  animation: hubOtpPop 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Fail → red cross */
+.hub-otp__stage.is-fail .hub-otp__orbit {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.94);
+}
+
+.hub-otp__stage.is-fail .hub-otp__result {
+  opacity: 1;
+  transform: scale(1);
+  background: #ef4444;
+  box-shadow: 0 8px 20px rgba(239, 68, 68, 0.22);
+  animation: hubOtpShake 0.45s ease;
+}
+
+.hub-otp__stage.is-fail .hub-otp__ico--fail {
+  display: block;
+}
+
+.hub-otp__panel.is-busy .hub-otp__remember,
+.hub-otp__panel.is-busy .hub-otp__submit,
+.hub-otp__panel.is-busy .hub-otp__resend,
+.hub-otp__panel.is-busy .hub-otp__ttl,
+.hub-otp__panel.is-busy .hub-otp__switch,
+.hub-otp__panel.is-busy .hub-otp__error {
+  opacity: 0;
+  pointer-events: none;
+  max-height: 0;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden;
+  border: 0;
+  transition: opacity 0.2s ease, max-height 0.25s ease, margin 0.25s ease;
+}
+
+.hub-otp__remember {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 4px 0 28px;
+  font-size: 13px;
+  color: #475569;
+  cursor: pointer;
+  user-select: none;
+}
+
+.hub-otp__remember input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border-radius: 5px;
+  accent-color: var(--hub-otp-primary);
+  cursor: pointer;
+}
+
+.hub-otp__error {
+  margin: 0 0 16px;
+  padding: 11px 14px;
+  border-radius: 14px;
+  background: #fef2f2;
+  color: #b91c1c;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.hub-otp__error[hidden] {
+  display: none !important;
+}
+
+.hub-otp__submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  min-width: 200px;
+  max-width: 100%;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 28px;
+  margin: 0 auto;
+  background: linear-gradient(180deg, #4f8cff 0%, #2563eb 55%, #1d4ed8 100%);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.28) inset,
+    0 6px 14px rgba(37, 99, 235, 0.28);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+.hub-otp__submit:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.32) inset,
+    0 10px 20px rgba(37, 99, 235, 0.32);
+}
+
+.hub-otp__submit:active {
+  transform: translateY(1px);
+  filter: brightness(0.98);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.2) inset,
+    0 3px 8px rgba(37, 99, 235, 0.22);
+}
+
+.hub-otp__submit:disabled {
+  opacity: 0.7;
+  cursor: wait;
+  filter: none;
+  transform: none;
+}
+
+.hub-otp__resend {
+  margin: 18px 0 0;
+  min-height: 20px;
+  font-size: 13px;
+  color: var(--hub-otp-muted);
+}
+
+.hub-otp__resend-btn {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--hub-otp-primary);
+  font-weight: 700;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.hub-otp__resend-btn:disabled {
+  opacity: 0.55;
+  cursor: wait;
+  text-decoration: none;
+}
+
+.hub-otp__resend-btn[hidden],
+.hub-otp__resend-wait[hidden] {
+  display: none !important;
+}
+
+.hub-otp__ttl {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.hub-otp__switch {
+  display: inline-block;
+  margin-top: 20px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #334155;
+  text-decoration: none;
+}
+
+.hub-otp__switch:hover {
+  color: var(--hub-otp-primary);
+}
+
+.hub-otp__success {
+  padding: 52px 32px 48px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.035);
+}
+
+.hub-otp__success .hub-otp__title {
+  margin-top: 0;
+}
+
+.hub-otp__success .hub-otp__desc {
+  margin-bottom: 0;
+}
+
+@keyframes hubOtpFrame {
+  to {
+    --hub-otp-angle: 360deg;
+  }
+}
+
+@keyframes hubOtpCheck {
+  from {
+    opacity: 0;
+    transform: rotate(45deg) scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(45deg) scale(1);
+  }
+}
+
+@keyframes hubOtpShake {
+  0%,
+  100% {
+    transform: scale(1) translateX(0);
+  }
+  20% {
+    transform: scale(1) translateX(-6px);
+  }
+  40% {
+    transform: scale(1) translateX(6px);
+  }
+  60% {
+    transform: scale(1) translateX(-4px);
+  }
+  80% {
+    transform: scale(1) translateX(4px);
+  }
+}
+
+@keyframes hubOtpIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes hubOtpPop {
+  from {
+    transform: scale(0.72);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 420px) {
+  .hub-otp__panel {
+    padding: 32px 20px 24px;
+    border-radius: 24px;
+  }
+  .hub-otp__title {
+    font-size: 24px;
+  }
+  .hub-otp__cell {
+    width: 44px;
+    height: 52px;
+    border-radius: 12px;
+  }
+  .hub-otp__cell::before {
+    border-radius: 12px;
+  }
+  .hub-otp__digit {
+    font-size: 20px !important;
+  }
+  .hub-otp__orbit {
+    gap: 6px;
+  }
+  .hub-otp__success {
+    padding: 44px 20px 40px;
+  }
+}
+
+/* Fallback if @property unsupported: spin a pseudo ring */
+@supports not (background: conic-gradient(from 0deg, red, blue)) {
+  .hub-otp__stage.is-spin .hub-otp__cell {
+    background: #2563eb;
+    animation: none;
+  }
+}

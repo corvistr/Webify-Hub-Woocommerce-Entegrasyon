@@ -1,0 +1,53 @@
+<?php
+/**
+ * Plugin Name:       Entegrasyon Merkezi
+ * Plugin URI:        https://webify.com.tr
+ * Description:       WooCommerce için merkezi ödeme, kargo ve fatura entegrasyon paneli. Tüm bağlantılar tek ekrandan açılır, kapanır ve yapılandırılır.
+ * Version:           1.1.0
+ * Author:            Webify
+ * Author URI:        https://webify.com.tr
+ * Text Domain:       hub-entegrasyon
+ * Domain Path:       /languages
+ * Requires at least: 5.8
+ * Requires PHP:      7.4
+ * WC requires at least: 6.0
+ * WC tested up to:   9.3
+ *
+ * @package Hub_Entegrasyon
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+define( 'HUB_VERSION', '1.1.0' );
+define( 'HUB_FILE', __FILE__ );
+define( 'HUB_PATH', plugin_dir_path( __FILE__ ) );
+define( 'HUB_URL', plugin_dir_url( __FILE__ ) );
+define( 'HUB_BASENAME', plugin_basename( __FILE__ ) );
+
+require_once HUB_PATH . 'includes/class-hub-settings.php';
+require_once HUB_PATH . 'includes/class-hub-registry.php';
+require_once HUB_PATH . 'includes/class-hub-guides.php';
+require_once HUB_PATH . 'includes/class-hub-marketplace-desk.php';
+require_once HUB_PATH . 'includes/class-hub-assets.php';
+require_once HUB_PATH . 'includes/class-hub-changelog.php';
+require_once HUB_PATH . 'includes/class-hub-logger.php';
+require_once HUB_PATH . 'includes/class-hub-sms.php';
+require_once HUB_PATH . 'includes/class-hub-rest.php';
+require_once HUB_PATH . 'includes/class-hub-admin.php';
+require_once HUB_PATH . 'includes/class-hub-loader.php';
+require_once HUB_PATH . 'includes/class-hub-upgrade.php';
+require_once HUB_PATH . 'includes/class-hub.php';
+
+register_activation_hook( __FILE__, array( 'Hub_Entegrasyon', 'activate' ) );
+register_deactivation_hook( __FILE__, array( 'Hub_Entegrasyon', 'deactivate' ) );
+
+add_action(
+	'before_woocommerce_init',
+	static function () {
+		if ( class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class ) ) {
+			\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', HUB_FILE, true );
+		}
+	}
+);
+
+add_action( 'plugins_loaded', array( 'Hub_Entegrasyon', 'instance' ) );
