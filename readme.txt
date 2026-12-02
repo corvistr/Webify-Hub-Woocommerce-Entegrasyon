@@ -9,6 +9,8 @@ License: GPLv2 or later
 
 WooCommerce için merkezi ödeme, kargo ve fatura entegrasyon paneli. Yapımcı: Webify (https://webify.com.tr).
 
+Ürün sayfası: https://webify.com.tr/urunlerimiz/hub-entegrasyon
+
 == Description ==
 
 Ödeme, kargo, fatura, pazaryeri, SMS ve e-posta servislerini tek ekrandan açıp kapatın ve yapılandırın. Lisans anahtarı gerekmez.
