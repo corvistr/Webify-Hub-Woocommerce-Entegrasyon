@@ -1,15 +1,13 @@
 === Entegrasyon Merkezi ===
 Contributors: webify
-Donate link: https://webify.com.tr
+Donate link: https://webify.com.tr/urunlerimiz/hub-entegrasyon
 Requires at least: 5.8
 Tested up to: 6.6
 Requires PHP: 7.4
 Stable tag: 1.1.0
 License: GPLv2 or later
 
-WooCommerce için merkezi ödeme, kargo ve fatura entegrasyon paneli. Yapımcı: Webify (https://webify.com.tr).
-
-Ürün sayfası: https://webify.com.tr/urunlerimiz/hub-entegrasyon
+WooCommerce için merkezi ödeme, kargo ve fatura entegrasyon paneli. Yapımcı: webify.com.tr (https://webify.com.tr/urunlerimiz/hub-entegrasyon).
 
 == Description ==
 

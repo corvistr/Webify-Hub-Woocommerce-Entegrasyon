@@ -33,7 +33,7 @@ class Hub_Admin {
 			$cap,
 			'hub-entegrasyon',
 			array( __CLASS__, 'render' ),
-			'dashicons-screenoptions',
+			self::menu_icon(),
 			56
 		);
 		add_submenu_page(
@@ -82,6 +82,17 @@ class Hub_Admin {
 			$classes .= ' hub-entegrasyon-screen';
 		}
 		return $classes;
+	}
+
+	/**
+	 * Webify W mark for the WordPress menu.
+	 *
+	 * @return string Data URI.
+	 */
+	protected static function menu_icon() {
+		// WordPress recolours the fill to match the admin colour scheme.
+		$svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 182 182"><path fill="#a7aaad" d="M2 29H40L85 118 67 153ZM74 76 92 40.5 115 80.5 142 29H150L141 49.5 143.5 50.5 153.5 29H159L139.8 70.5 142.8 71.5 163.8 29H168L151.8 63.5 154.8 64.5 172 29H180.5L115 152.5Z"/></svg>';
+		return 'data:image/svg+xml;base64,' . base64_encode( $svg ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode
 	}
 
 	/**

@@ -11,7 +11,7 @@ defined( 'ABSPATH' ) || exit;
 	<aside class="hub-sidebar">
 		<div class="hub-brand">
 			<span class="hub-brand__mark" aria-hidden="true">
-				<svg viewBox="0 0 32 32" width="28" height="28"><rect width="32" height="32" rx="8" fill="#6366f1"/><path d="M8 18V10h6.2c3.2 0 5.2 1.7 5.2 4.1 0 2.4-2 4.1-5.2 4.1H8zm0 8v-6h7.4L22 26h-5.2l-4.2-6H11V26H8z" fill="#fff"/></svg>
+				<svg viewBox="-25 -25 232 232" width="32" height="32"><rect x="-25" y="-25" width="232" height="232" rx="52" fill="#fff"/><path d="M2 29H40L85 118 67 153ZM74 76 92 40.5 115 80.5 142 29H150L141 49.5 143.5 50.5 153.5 29H159L139.8 70.5 142.8 71.5 163.8 29H168L151.8 63.5 154.8 64.5 172 29H180.5L115 152.5Z" fill="#0e365d"/></svg>
 			</span>
 			<div>
 				<strong>Entegrasyon Merkezi</strong>
@@ -32,7 +32,7 @@ defined( 'ABSPATH' ) || exit;
 		</nav>
 		<div class="hub-sidebar__foot">
 			<span class="hub-pill">v<?php echo esc_html( HUB_VERSION ); ?></span>
-			<a href="https://webify.com.tr" target="_blank" rel="noopener noreferrer">Webify</a>
+			<a href="https://webify.com.tr/urunlerimiz/hub-entegrasyon" target="_blank" rel="noopener noreferrer">webify.com.tr</a>
 		</div>
 	</aside>
 

@@ -75,6 +75,12 @@
   opacity: 0.55;
 }
 
+.hub-brand .hub-brand__mark {
+  flex: none;
+  line-height: 0;
+  opacity: 1;
+}
+
 .hub-nav {
   display: flex;
   flex-direction: column;

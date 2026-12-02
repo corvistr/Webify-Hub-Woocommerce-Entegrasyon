@@ -1,12 +1,12 @@
 <div align="center">
 
-<img src="docs/gorseller/logo.svg" width="84" height="84" alt="Entegrasyon Merkezi logosu">
+<img src="docs/gorseller/logo.svg" width="84" height="84" alt="Webify logosu">
 
 # Entegrasyon Merkezi
 
 **WooCommerce mağazanızın ödeme, kargo, fatura, pazaryeri ve mesaj servisleri tek panelde.**
 
-Yapımcı: [Webify](https://webify.com.tr) · [Ürün sayfası](https://webify.com.tr/urunlerimiz/hub-entegrasyon)
+Yapımcı: [webify.com.tr](https://webify.com.tr/urunlerimiz/hub-entegrasyon)
 
 ![Sürüm 1.1.0](https://img.shields.io/badge/s%C3%BCr%C3%BCm-1.1.0-6366f1?style=for-the-badge)
 ![WordPress 5.8+](https://img.shields.io/badge/WordPress-5.8%2B-21759b?style=for-the-badge&logo=wordpress&logoColor=white)
@@ -291,12 +291,7 @@ docs/                   Dokümanlar
 
 ## Yapımcı
 
-Entegrasyon Merkezi, [Webify](https://webify.com.tr) tarafından geliştirilmiştir.
-
-| | |
-|:--|:--|
-| **Web sitesi** | [webify.com.tr](https://webify.com.tr) |
-| **Ürün sayfası** | [webify.com.tr/urunlerimiz/hub-entegrasyon](https://webify.com.tr/urunlerimiz/hub-entegrasyon) |
+Entegrasyon Merkezi, [webify.com.tr](https://webify.com.tr/urunlerimiz/hub-entegrasyon) tarafından geliştirilmiştir.
 
 ## Lisans
 
@@ -304,5 +299,5 @@ GPLv2 veya sonrası. Marka adları ve logolar ilgili sahiplerine aittir.
 
 <div align="center">
 <br>
-<sub><a href="https://webify.com.tr">Webify</a> · <a href="https://webify.com.tr/urunlerimiz/hub-entegrasyon">Ürün sayfası</a></sub>
+<sub>Yapımcı: <a href="https://webify.com.tr/urunlerimiz/hub-entegrasyon">webify.com.tr</a></sub>
 </div>

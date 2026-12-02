@@ -8,7 +8,11 @@ Biçim [Keep a Changelog 1.1.0](https://keepachangelog.com/tr-TR/1.1.0/) kuralla
 
 ### Eklendi
 
-- Tanıtım sayfasına ve eklenti bilgilerine yapımcı Webify ve ürün sayfası bağlantısı.
+- Tanıtım sayfasına ve eklenti bilgilerine yapımcı webify.com.tr ve ürün sayfası bağlantısı.
+
+### Değişti
+
+- Panelde, WordPress menüsünde ve tanıtım sayfasında Webify’ın W logosu kullanılıyor.
 
 ## [1.1.0] - 2026-12-03
 

@@ -62,6 +62,10 @@ Ad alanı `hub/v1`. Panel uçları yetkisiz kullanıcıya kapalıdır.
 
 Ortam değişkeni yoktur. `hub_entegrasyon_registry` filtresiyle kayıt defteri genişletilir.
 
+## Marka
+
+Webify W işareti üç yerde SVG olarak durur: [panel](../../admin/views/app.php), WordPress menüsü ([class-hub-admin.php](../../includes/class-hub-admin.php) içindeki `menu_icon()`) ve [README logosu](../gorseller/logo.svg). Değişirse üçünü birlikte güncelleyin.
+
 ## Yeni sürüm çıkarma
 
 1. [hub-entegrasyon.php](../../hub-entegrasyon.php) içindeki iki sürüm numarasını ve [readme.txt](../../readme.txt) içindeki `Stable tag` değerini güncelleyin.
