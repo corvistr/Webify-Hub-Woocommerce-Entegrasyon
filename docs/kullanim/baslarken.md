@@ -17,7 +17,15 @@ Webify Hub'da bütün servisler **Entegrasyonlar** menüsünden yönetilir. Her 
 2. Shopier kullanıyorsanız kartında **Bağlantıyı dene** düğmesine basın.
 3. Ödeme, kargo ve fatura için birer deneme yapın.
 
+## Sunucu gereksinimi
+
+Sitenizde en az **PHP 8.2** olmalıdır. Sürümünüzü **Araçlar → Site Sağlığı → Bilgi → Sunucu** bölümünde görebilirsiniz. Eskiyse güncellemeden önce barındırma firmanızdan yükseltmesini isteyin.
+
 ## Sık sorulan sorular
+
+**"En az PHP 8.2 gerekir" uyarısı görüyorum.** Eklenti PHP yükseltilene kadar çalışmaz, ayarlarınız silinmez. Bu sürede ödeme yöntemleri de kapalı kalır.
+
+**"CVE-2024-4577" uyarısı görüyorum.** Sunucunuzdaki PHP güncel değildir. Uyarıyı barındırma firmanıza iletin ve PHP'yi güncellemelerini isteyin.
 
 **Lisans anahtarı gerekiyor mu?** Hayır.
 

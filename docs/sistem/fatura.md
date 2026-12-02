@@ -27,7 +27,7 @@ flowchart TD
 
 Her servisin kendi metaları vardır: `_hub_invoice_no`, `_hub_invoice_uuid`, `_hub_parasut_no`, `_hub_bf_no`, `_hub_tyf_no`, `_hub_dia_no`, `_hub_kb_no`, `_hub_uy_no`, `_hub_gib_uuid`, `_hub_gib_signed`.
 
-PDF dosyaları yükleme klasöründe, 32 karakterlik rastgele adlarla durur.
+PDF dosyaları yükleme klasöründe, 32 karakterlik rastgele adlarla durur. PDF olmayan veya PHP kodu içeren içerik kaydedilmez.
 
 ## İş kuralları
 

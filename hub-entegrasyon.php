@@ -9,7 +9,7 @@
  * Text Domain:       hub-entegrasyon
  * Domain Path:       /languages
  * Requires at least: 5.8
- * Requires PHP:      7.4
+ * Requires PHP:      8.2
  * WC requires at least: 6.0
  * WC tested up to:   9.3
  *
@@ -23,6 +23,25 @@ define( 'HUB_FILE', __FILE__ );
 define( 'HUB_PATH', plugin_dir_path( __FILE__ ) );
 define( 'HUB_URL', plugin_dir_url( __FILE__ ) );
 define( 'HUB_BASENAME', plugin_basename( __FILE__ ) );
+define( 'HUB_MIN_PHP', '8.2' );
+
+// WordPress only checks this on activation, not when files are copied over an active plugin.
+if ( version_compare( PHP_VERSION, HUB_MIN_PHP, '<' ) ) {
+	add_action(
+		'admin_notices',
+		static function () {
+			echo '<div class="notice notice-error"><p>' . esc_html(
+				sprintf(
+					/* translators: 1: required PHP version, 2: current PHP version */
+					__( 'Webify Hub için en az PHP %1$s gerekir. Sunucunuzda PHP %2$s var, eklenti çalıştırılmadı.', 'hub-entegrasyon' ),
+					HUB_MIN_PHP,
+					PHP_VERSION
+				)
+			) . '</p></div>';
+		}
+	);
+	return;
+}
 
 require_once HUB_PATH . 'includes/class-hub-settings.php';
 require_once HUB_PATH . 'includes/class-hub-registry.php';

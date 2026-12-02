@@ -12,8 +12,15 @@ Biçim [Keep a Changelog 1.1.0](https://keepachangelog.com/tr-TR/1.1.0/) kuralla
 
 ### Değişti
 
+- **Kırıcı değişiklik:** En düşük PHP sürümü 7.4 yerine 8.2 oldu. Daha eski PHP’de eklenti çalışmaz ve yönetim ekranında uyarı gösterir.
 - Eklentinin adı «Entegrasyon Merkezi» yerine «Webify Hub» oldu. Klasör adı ve kayıtlı ayarlar aynı kaldı.
 - Panelde, WordPress menüsünde ve tanıtım sayfasında Webify’ın W logosu kullanılıyor.
+
+### Güvenlik
+
+- CVE-2024-4577 (Windows üzerinde PHP-CGI) açığından etkilenebilecek sunucularda yöneticiye uyarı gösterilir.
+- Fatura servisinden gelen dosya PDF değilse veya PHP kodu içeriyorsa kaydedilmez.
+- Passkey kütüphanesinde veri okunurken nesne oluşturulması engellendi.
 
 ## [1.1.0] - 2026-12-03
 

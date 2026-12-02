@@ -62,6 +62,14 @@ Ad alanı `hub/v1`. Panel uçları yetkisiz kullanıcıya kapalıdır.
 
 Ortam değişkeni yoktur. `hub_entegrasyon_registry` filtresiyle kayıt defteri genişletilir.
 
+## PHP sürümü ve kod çalıştırma güvenliği
+
+- En düşük sürüm `HUB_MIN_PHP` (8.2) ile [hub-entegrasyon.php](../../hub-entegrasyon.php) içinde denetlenir. Eski sürümde hiçbir modül yüklenmez.
+- `Hub_Entegrasyon::php_cgi_exposed()` CVE-2024-4577 için işletim sistemi, SAPI ve sürüme bakar. Eklenti bu açığı kapatamaz, yalnızca uyarır.
+- Kodda `eval`, kabuk komutu veya dosya yükleme ucu yoktur. Değişkenli `require` yolları sabit listelerden gelir. Bu kuralı koruyun.
+- Yükleme klasörüne yalnızca fatura PDF'i ve koruma dosyaları yazılır. `Hub_Invoice_Row::store_pdf()` PDF olmayan veya `<?php` içeren içeriği reddeder.
+- [ByteBuffer.php](../../includes/lib/webauthn/src/Binary/ByteBuffer.php) yerel olarak değiştirildi (`allowed_classes => false`). Kütüphane güncellenirse değişikliği yeniden uygulayın.
+
 ## Marka
 
 Görünen ad **Webify Hub**. Klasör adı, metin alanı ve `hub_entegrasyon_*` kayıt adları eski haliyle kalır; değişirse kurulu sitelerde ayarlar kaybolur.

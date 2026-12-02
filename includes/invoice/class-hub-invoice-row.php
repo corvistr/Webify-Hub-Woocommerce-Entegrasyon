@@ -153,6 +153,10 @@ class Hub_Invoice_Row {
 	 * @return string|WP_Error Path below uploads.
 	 */
 	public static function store_pdf( $folder, $order_id, $raw ) {
+		// A remote service must never be able to place PHP code below uploads.
+		if ( ! is_string( $raw ) || 0 !== strpos( $raw, '%PDF' ) || false !== stripos( $raw, '<?php' ) ) {
+			return new WP_Error( 'hub_pdf', __( 'Servisten gelen dosya geçerli bir PDF değil.', 'hub-entegrasyon' ) );
+		}
 		$base = trailingslashit( wp_upload_dir()['basedir'] );
 		if ( ! wp_mkdir_p( $base . $folder ) ) {
 			return new WP_Error( 'hub_pdf', __( 'PDF klasörü açılamadı.', 'hub-entegrasyon' ) );

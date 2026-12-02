@@ -36,6 +36,7 @@ class Hub_Entegrasyon {
 	 */
 	private function __construct() {
 		add_action( 'init', array( $this, 'load_textdomain' ) );
+		add_action( 'admin_notices', array( $this, 'php_cgi_notice' ) );
 		add_action( 'rest_api_init', array( 'Hub_REST', 'register' ) );
 
 		Hub_Upgrade::maybe_run();
@@ -73,6 +74,35 @@ class Hub_Entegrasyon {
 		foreach ( array( 'hub_entegrasyon_tracking_cron', 'hub_product_flush', 'hub_trendyol_flush', 'hub_hepsiburada_flush', 'hub_ciceksepeti_flush', 'hub_amazon_flush', 'hub_n11_flush', 'hub_idefix_flush', 'hub_shopier_flush' ) as $hook ) {
 			wp_clear_scheduled_hook( $hook );
 		}
+	}
+
+	/**
+	 * CVE-2024-4577: PHP-CGI argument injection on Windows, fixed in 8.2.20 and 8.3.8.
+	 *
+	 * @param string $version PHP version.
+	 * @param string $os      PHP_OS_FAMILY.
+	 * @param string $sapi    PHP_SAPI.
+	 * @return bool
+	 */
+	public static function php_cgi_exposed( $version, $os, $sapi ) {
+		if ( 'Windows' !== $os || 0 !== strpos( $sapi, 'cgi' ) ) {
+			return false;
+		}
+		return version_compare( $version, '8.2.20', '<' )
+			|| ( version_compare( $version, '8.3.0', '>=' ) && version_compare( $version, '8.3.8', '<' ) );
+	}
+
+	/**
+	 * Only a PHP update closes the hole, so tell the administrator.
+	 */
+	public function php_cgi_notice() {
+		if ( ! current_user_can( 'manage_options' ) || ! self::php_cgi_exposed( PHP_VERSION, PHP_OS_FAMILY, PHP_SAPI ) ) {
+			return;
+		}
+		echo '<div class="notice notice-error"><p>';
+		/* translators: %s: PHP version */
+		echo esc_html( sprintf( __( 'Sunucunuzdaki PHP %s sürümü, uzaktan komut çalıştırmaya izin veren CVE-2024-4577 açığından etkilenebilir. Barındırma firmanızdan PHP’yi güncellemesini isteyin.', 'hub-entegrasyon' ), PHP_VERSION ) );
+		echo '</p></div>';
 	}
 
 	/**
