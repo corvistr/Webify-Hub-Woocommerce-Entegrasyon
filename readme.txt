@@ -4,7 +4,7 @@ Donate link: https://webify.com.tr/urunlerimiz/hub-entegrasyon
 Requires at least: 5.8
 Tested up to: 6.6
 Requires PHP: 8.2
-Stable tag: 1.1.0
+Stable tag: 2.0.0
 License: GPLv2 or later
 
 WooCommerce için merkezi ödeme, kargo ve fatura entegrasyon paneli. Yapımcı: webify.com.tr (https://webify.com.tr/urunlerimiz/hub-entegrasyon).
@@ -20,6 +20,12 @@ WooCommerce için merkezi ödeme, kargo ve fatura entegrasyon paneli. Yapımcı:
 3. Sol menüden **Entegrasyonlar** paneline gidin.
 
 == Changelog ==
+
+= 2.0.0 =
+* En düşük PHP sürümü 8.2 oldu.
+* Eklentinin adı Webify Hub oldu; klasör adı ve ayarlar aynı kaldı.
+* Webify W logosu.
+* PDF kaydı, Passkey kütüphanesi ve CVE-2024-4577 uyarısı için güvenlik geliştirmeleri.
 
 = 1.1.0 =
 * Lisans sistemi kaldırıldı.

@@ -8,7 +8,7 @@
 
 Yapımcı: [webify.com.tr](https://webify.com.tr/urunlerimiz/hub-entegrasyon)
 
-![Sürüm 1.1.0](https://img.shields.io/badge/s%C3%BCr%C3%BCm-1.1.0-6366f1?style=for-the-badge)
+![Sürüm 2.0.0](https://img.shields.io/badge/s%C3%BCr%C3%BCm-2.0.0-6366f1?style=for-the-badge)
 ![WordPress 5.8+](https://img.shields.io/badge/WordPress-5.8%2B-21759b?style=for-the-badge&logo=wordpress&logoColor=white)
 ![WooCommerce 6.0+](https://img.shields.io/badge/WooCommerce-6.0%2B-96588a?style=for-the-badge&logo=woocommerce&logoColor=white)
 ![PHP 8.2+](https://img.shields.io/badge/PHP-8.2%2B-777bb4?style=for-the-badge&logo=php&logoColor=white)

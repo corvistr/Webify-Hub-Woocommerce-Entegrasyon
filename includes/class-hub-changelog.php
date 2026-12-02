@@ -20,6 +20,35 @@ class Hub_Changelog {
 	public static function all() {
 		return array(
 			array(
+				'version'  => '2.0.0',
+				'date'     => '2026-12-03',
+				'title'    => __( 'Webify Hub ve PHP 8.2', 'hub-entegrasyon' ),
+				'sections' => array(
+					array(
+						'label' => __( 'Eklendi', 'hub-entegrasyon' ),
+						'items' => array(
+							__( 'Tanıtım sayfasına ve eklenti bilgilerine yapımcı webify.com.tr ve ürün sayfası bağlantısı.', 'hub-entegrasyon' ),
+						),
+					),
+					array(
+						'label' => __( 'Değişti', 'hub-entegrasyon' ),
+						'items' => array(
+							__( 'Kırıcı değişiklik: En düşük PHP sürümü 7.4 yerine 8.2 oldu. Daha eski PHP’de eklenti çalışmaz ve yönetim ekranında uyarı gösterir.', 'hub-entegrasyon' ),
+							__( 'Eklentinin adı «Entegrasyon Merkezi» yerine «Webify Hub» oldu. Klasör adı ve kayıtlı ayarlar aynı kaldı.', 'hub-entegrasyon' ),
+							__( 'Panelde, WordPress menüsünde ve tanıtım sayfasında Webify’ın W logosu kullanılıyor.', 'hub-entegrasyon' ),
+						),
+					),
+					array(
+						'label' => __( 'Güvenlik', 'hub-entegrasyon' ),
+						'items' => array(
+							__( 'CVE-2024-4577 (Windows üzerinde PHP-CGI) açığından etkilenebilecek sunucularda yöneticiye uyarı gösterilir.', 'hub-entegrasyon' ),
+							__( 'Fatura servisinden gelen dosya PDF değilse veya PHP kodu içeriyorsa kaydedilmez.', 'hub-entegrasyon' ),
+							__( 'Passkey kütüphanesinde veri okunurken nesne oluşturulması engellendi.', 'hub-entegrasyon' ),
+						),
+					),
+				),
+			),
+			array(
 				'version'  => '1.1.0',
 				'date'     => '2026-12-03',
 				'title'    => __( 'Lisanssız sürüm ve güvenlik', 'hub-entegrasyon' ),

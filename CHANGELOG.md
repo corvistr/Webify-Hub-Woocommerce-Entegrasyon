@@ -6,6 +6,8 @@ Biçim [Keep a Changelog 1.1.0](https://keepachangelog.com/tr-TR/1.1.0/) kuralla
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-03
+
 ### Eklendi
 
 - Tanıtım sayfasına ve eklenti bilgilerine yapımcı webify.com.tr ve ürün sayfası bağlantısı.
