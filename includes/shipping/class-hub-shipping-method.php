@@ -63,7 +63,7 @@ abstract class Hub_Shipping_Base extends WC_Shipping_Method {
 				'title'       => __( 'Ücret', 'hub-entegrasyon' ),
 				'type'        => 'text',
 				'default'     => '',
-				'description' => __( 'Boş bırakılırsa Entegrasyon Merkezi’ndeki varsayılan ücret kullanılır.', 'hub-entegrasyon' ),
+				'description' => __( 'Boş bırakılırsa Webify Hub’daki varsayılan ücret kullanılır.', 'hub-entegrasyon' ),
 			),
 		);
 	}
@@ -263,7 +263,7 @@ class Hub_Shipping_Yurtici extends Hub_Shipping_Base {
 	public function __construct( $instance_id = 0 ) {
 		$this->id                 = 'hub_yurtici';
 		$this->method_title       = __( 'Yurtiçi Kargo', 'hub-entegrasyon' );
-		$this->method_description = __( 'Entegrasyon Merkezi — Yurtiçi Kargo', 'hub-entegrasyon' );
+		$this->method_description = __( 'Webify Hub — Yurtiçi Kargo', 'hub-entegrasyon' );
 		parent::__construct( $instance_id );
 	}
 }
@@ -277,7 +277,7 @@ class Hub_Shipping_Ptt extends Hub_Shipping_Base {
 	public function __construct( $instance_id = 0 ) {
 		$this->id                 = 'hub_ptt';
 		$this->method_title       = __( 'PTT Kargo', 'hub-entegrasyon' );
-		$this->method_description = __( 'Entegrasyon Merkezi — PTT Kargo', 'hub-entegrasyon' );
+		$this->method_description = __( 'Webify Hub — PTT Kargo', 'hub-entegrasyon' );
 		parent::__construct( $instance_id );
 	}
 }
@@ -291,7 +291,7 @@ class Hub_Shipping_Aras extends Hub_Shipping_Base {
 	public function __construct( $instance_id = 0 ) {
 		$this->id                 = 'hub_aras';
 		$this->method_title       = __( 'Aras Kargo', 'hub-entegrasyon' );
-		$this->method_description = __( 'Entegrasyon Merkezi — Aras Kargo', 'hub-entegrasyon' );
+		$this->method_description = __( 'Webify Hub — Aras Kargo', 'hub-entegrasyon' );
 		parent::__construct( $instance_id );
 	}
 }
@@ -305,7 +305,7 @@ class Hub_Shipping_Dhl extends Hub_Shipping_Base {
 	public function __construct( $instance_id = 0 ) {
 		$this->id                 = 'hub_dhl';
 		$this->method_title       = __( 'DHL eCommerce', 'hub-entegrasyon' );
-		$this->method_description = __( 'Entegrasyon Merkezi — DHL eCommerce', 'hub-entegrasyon' );
+		$this->method_description = __( 'Webify Hub — DHL eCommerce', 'hub-entegrasyon' );
 		parent::__construct( $instance_id );
 	}
 }
@@ -319,7 +319,7 @@ class Hub_Shipping_Kolaygelsin extends Hub_Shipping_Base {
 	public function __construct( $instance_id = 0 ) {
 		$this->id                 = 'hub_kolaygelsin';
 		$this->method_title       = __( 'Kolay Gelsin', 'hub-entegrasyon' );
-		$this->method_description = __( 'Entegrasyon Merkezi — Kolay Gelsin', 'hub-entegrasyon' );
+		$this->method_description = __( 'Webify Hub — Kolay Gelsin', 'hub-entegrasyon' );
 		parent::__construct( $instance_id );
 	}
 }
@@ -333,7 +333,7 @@ class Hub_Shipping_Surat extends Hub_Shipping_Base {
 	public function __construct( $instance_id = 0 ) {
 		$this->id                 = 'hub_surat';
 		$this->method_title       = __( 'Sürat Kargo', 'hub-entegrasyon' );
-		$this->method_description = __( 'Entegrasyon Merkezi — Sürat Kargo', 'hub-entegrasyon' );
+		$this->method_description = __( 'Webify Hub — Sürat Kargo', 'hub-entegrasyon' );
 		parent::__construct( $instance_id );
 	}
 }
@@ -347,7 +347,7 @@ class Hub_Shipping_Hepsijet extends Hub_Shipping_Base {
 	public function __construct( $instance_id = 0 ) {
 		$this->id                 = 'hub_hepsijet';
 		$this->method_title       = __( 'HepsiJET', 'hub-entegrasyon' );
-		$this->method_description = __( 'Entegrasyon Merkezi — HepsiJET', 'hub-entegrasyon' );
+		$this->method_description = __( 'Webify Hub — HepsiJET', 'hub-entegrasyon' );
 		parent::__construct( $instance_id );
 	}
 }
@@ -361,7 +361,7 @@ class Hub_Shipping_Geliver extends Hub_Shipping_Base {
 	public function __construct( $instance_id = 0 ) {
 		$this->id                 = 'hub_geliver';
 		$this->method_title       = __( 'Geliver', 'hub-entegrasyon' );
-		$this->method_description = __( 'Entegrasyon Merkezi — Geliver', 'hub-entegrasyon' );
+		$this->method_description = __( 'Webify Hub — Geliver', 'hub-entegrasyon' );
 		parent::__construct( $instance_id );
 	}
 }
@@ -375,7 +375,7 @@ class Hub_Shipping_Navlungo extends Hub_Shipping_Base {
 	public function __construct( $instance_id = 0 ) {
 		$this->id                 = 'hub_navlungo';
 		$this->method_title       = __( 'Navlungo', 'hub-entegrasyon' );
-		$this->method_description = __( 'Entegrasyon Merkezi — Navlungo', 'hub-entegrasyon' );
+		$this->method_description = __( 'Webify Hub — Navlungo', 'hub-entegrasyon' );
 		parent::__construct( $instance_id );
 	}
 }

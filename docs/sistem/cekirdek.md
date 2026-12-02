@@ -64,6 +64,8 @@ Ortam değişkeni yoktur. `hub_entegrasyon_registry` filtresiyle kayıt defteri 
 
 ## Marka
 
+Görünen ad **Webify Hub**. Klasör adı, metin alanı ve `hub_entegrasyon_*` kayıt adları eski haliyle kalır; değişirse kurulu sitelerde ayarlar kaybolur.
+
 Webify W işareti üç yerde SVG olarak durur: [panel](../../admin/views/app.php), WordPress menüsü ([class-hub-admin.php](../../includes/class-hub-admin.php) içindeki `menu_icon()`) ve [README logosu](../gorseller/logo.svg). Değişirse üçünü birlikte güncelleyin.
 
 ## Yeni sürüm çıkarma

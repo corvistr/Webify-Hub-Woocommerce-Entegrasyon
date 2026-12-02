@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name:       Entegrasyon Merkezi
+ * Plugin Name:       Webify Hub
  * Plugin URI:        https://webify.com.tr/urunlerimiz/hub-entegrasyon
  * Description:       WooCommerce için merkezi ödeme, kargo ve fatura entegrasyon paneli. Tüm bağlantılar tek ekrandan açılır, kapanır ve yapılandırılır.
  * Version:           1.1.0

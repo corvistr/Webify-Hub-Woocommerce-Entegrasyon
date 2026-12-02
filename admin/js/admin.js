@@ -1,5 +1,5 @@
 /**
- * Entegrasyon Merkezi admin UI.
+ * Webify Hub admin UI.
  */
 (function () {
   "use strict";

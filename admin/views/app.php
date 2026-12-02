@@ -14,8 +14,8 @@ defined( 'ABSPATH' ) || exit;
 				<svg viewBox="-25 -25 232 232" width="32" height="32"><rect x="-25" y="-25" width="232" height="232" rx="52" fill="#fff"/><path d="M2 29H40L85 118 67 153ZM74 76 92 40.5 115 80.5 142 29H150L141 49.5 143.5 50.5 153.5 29H159L139.8 70.5 142.8 71.5 163.8 29H168L151.8 63.5 154.8 64.5 172 29H180.5L115 152.5Z" fill="#0e365d"/></svg>
 			</span>
 			<div>
-				<strong>Entegrasyon Merkezi</strong>
-				<span>WooCommerce Hub</span>
+				<strong>Webify Hub</strong>
+				<span>WooCommerce entegrasyonları</span>
 			</div>
 		</div>
 		<nav class="hub-nav" aria-label="<?php esc_attr_e( 'Bölümler', 'hub-entegrasyon' ); ?>">

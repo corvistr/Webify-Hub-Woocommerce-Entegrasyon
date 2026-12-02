@@ -1,4 +1,4 @@
-=== Entegrasyon Merkezi ===
+=== Webify Hub ===
 Contributors: webify
 Donate link: https://webify.com.tr/urunlerimiz/hub-entegrasyon
 Requires at least: 5.8

@@ -28,7 +28,7 @@ class Hub_Admin {
 	public static function menu() {
 		$cap = class_exists( 'WooCommerce' ) ? 'manage_woocommerce' : 'manage_options';
 		add_menu_page(
-			__( 'Entegrasyon Merkezi', 'hub-entegrasyon' ),
+			__( 'Webify Hub', 'hub-entegrasyon' ),
 			__( 'Entegrasyonlar', 'hub-entegrasyon' ),
 			$cap,
 			'hub-entegrasyon',

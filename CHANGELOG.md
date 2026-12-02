@@ -12,6 +12,7 @@ Biçim [Keep a Changelog 1.1.0](https://keepachangelog.com/tr-TR/1.1.0/) kuralla
 
 ### Değişti
 
+- Eklentinin adı «Entegrasyon Merkezi» yerine «Webify Hub» oldu. Klasör adı ve kayıtlı ayarlar aynı kaldı.
 - Panelde, WordPress menüsünde ve tanıtım sayfasında Webify’ın W logosu kullanılıyor.
 
 ## [1.1.0] - 2026-12-03

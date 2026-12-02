@@ -35,7 +35,7 @@ class Hub_Gateway_Wise extends WC_Payment_Gateway {
 	}
 
 	public function admin_options() {
-		echo '<p>' . esc_html__( 'Bu ödeme yöntemi Entegrasyon Merkezi üzerinden yönetilir.', 'hub-entegrasyon' ) . '</p>';
+		echo '<p>' . esc_html__( 'Bu ödeme yöntemi Webify Hub üzerinden yönetilir.', 'hub-entegrasyon' ) . '</p>';
 	}
 
 	/**

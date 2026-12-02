@@ -27,7 +27,7 @@ class Hub_Gateway_Vakifbank extends WC_Payment_Gateway {
 	public function __construct() {
 		$this->id                 = 'hub_vakifbank';
 		$this->method_title       = __( 'VakıfBank Sanal POS', 'hub-entegrasyon' );
-		$this->method_description = __( 'Entegrasyon Merkezi — VakıfBank 3D Secure.', 'hub-entegrasyon' );
+		$this->method_description = __( 'Webify Hub — VakıfBank 3D Secure.', 'hub-entegrasyon' );
 		$this->has_fields         = true;
 		$this->supports           = array( 'products' );
 
@@ -46,7 +46,7 @@ class Hub_Gateway_Vakifbank extends WC_Payment_Gateway {
 	 */
 	public function admin_options() {
 		echo '<h2>' . esc_html( $this->method_title ) . '</h2>';
-		echo '<p>' . esc_html__( 'Ayarlar Entegrasyon Merkezi panelinden yönetilir.', 'hub-entegrasyon' ) . '</p>';
+		echo '<p>' . esc_html__( 'Ayarlar Webify Hub panelinden yönetilir.', 'hub-entegrasyon' ) . '</p>';
 		echo '<p><a class="button button-primary" href="' . esc_url( admin_url( 'admin.php?page=hub-entegrasyon' ) ) . '">' . esc_html__( 'Panele git', 'hub-entegrasyon' ) . '</a></p>';
 	}
 

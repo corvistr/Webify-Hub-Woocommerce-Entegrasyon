@@ -80,7 +80,7 @@ class Hub_Entegrasyon {
 	 */
 	public function missing_wc_notice() {
 		echo '<div class="notice notice-error"><p>';
-		echo esc_html__( 'Entegrasyon Merkezi, WooCommerce olmadan ödeme ve kargo yöntemlerini kaydedemez. WooCommerce’i etkinleştirin.', 'hub-entegrasyon' );
+		echo esc_html__( 'Webify Hub, WooCommerce olmadan ödeme ve kargo yöntemlerini kaydedemez. WooCommerce’i etkinleştirin.', 'hub-entegrasyon' );
 		echo '</p></div>';
 	}
 

@@ -2,7 +2,7 @@
 
 <img src="docs/gorseller/logo.svg" width="84" height="84" alt="Webify logosu">
 
-# Entegrasyon Merkezi
+# Webify Hub
 
 **WooCommerce mağazanızın ödeme, kargo, fatura, pazaryeri ve mesaj servisleri tek panelde.**
 
@@ -215,7 +215,7 @@ Yapımcı: [webify.com.tr](https://webify.com.tr/urunlerimiz/hub-entegrasyon)
 
 ```mermaid
 flowchart LR
-  M["Mağaza siparişi"] --> H["Entegrasyon Merkezi"]
+  M["Mağaza siparişi"] --> H["Webify Hub"]
   P["Pazaryeri siparişi"] --> H
   H --> O["Ödeme doğrulama"]
   H --> F["Fatura"]
@@ -291,7 +291,7 @@ docs/                   Dokümanlar
 
 ## Yapımcı
 
-Entegrasyon Merkezi, [webify.com.tr](https://webify.com.tr/urunlerimiz/hub-entegrasyon) tarafından geliştirilmiştir.
+Webify Hub, [webify.com.tr](https://webify.com.tr/urunlerimiz/hub-entegrasyon) tarafından geliştirilmiştir.
 
 ## Lisans
 

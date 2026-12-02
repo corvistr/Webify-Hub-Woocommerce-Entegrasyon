@@ -1,6 +1,6 @@
 # Başlarken
 
-Bütün servisler **Entegrasyonlar** menüsünden yönetilir. Her servis bir karttır.
+Webify Hub'da bütün servisler **Entegrasyonlar** menüsünden yönetilir. Her servis bir karttır.
 
 ## Bir servisi açmak
 
@@ -20,6 +20,8 @@ Bütün servisler **Entegrasyonlar** menüsünden yönetilir. Her servis bir kar
 ## Sık sorulan sorular
 
 **Lisans anahtarı gerekiyor mu?** Hayır.
+
+**"Entegrasyon Merkezi" nereye gitti?** Eklentinin yeni adı Webify Hub. Ayarlarınız korunur ve menüdeki yeri değişmez: **Entegrasyonlar**.
 
 **Bir şey çalışmadı, nereye bakmalıyım?** **Entegrasyonlar → Kayıtlar** bölümünde son işlemler ve hata nedenleri yazar.
 
